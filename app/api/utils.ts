@@ -4,6 +4,17 @@ export const HEADERS = {
   "Content-Type": "application/json; charset=UTF-8",
 };
 
+export function buildRequestHeaders(
+  API_V2: string | boolean = false,
+  addHeaders?: Record<string, any>
+) {
+  return {
+    ...HEADERS,
+    ...(API_V2 ? { "API-Version": "v2" } : {}),
+    ...addHeaders,
+  };
+}
+
 type Success<T> = {
   data: T;
   error: null;
@@ -125,13 +136,9 @@ export const fetchDataViaGet = async (
   API_V2: string | boolean = false,
   addHeaders?: Record<string, any>
 ) => {
-  if (API_V2) {
-    HEADERS["API-Version"] = "v2";
-  }
-
   const { data, error } = await tryCatchAPI(
     fetch(url, {
-      headers: { ...HEADERS, ...addHeaders },
+      headers: buildRequestHeaders(API_V2, addHeaders),
     })
   );
 
@@ -144,15 +151,11 @@ export const fetchDataViaPost = async (
   API_V2: string | boolean = false,
   addHeaders?: Record<string, any>
 ) => {
-  if (API_V2) {
-    HEADERS["API-Version"] = "v2";
-  }
-
   const { data, error } = await tryCatchAPI(
     fetch(url, {
       method: "POST",
       body: body,
-      headers: { ...HEADERS, ...addHeaders },
+      headers: buildRequestHeaders(API_V2, addHeaders),
     })
   );
 

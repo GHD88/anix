@@ -5,9 +5,11 @@ const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "ut
 const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 const navbar = await readFile(new URL("../app/components/Navbar/NavBarMobile.tsx", import.meta.url), "utf8");
 const desktopNavbar = await readFile(new URL("../app/components/Navbar/NavBarPc.tsx", import.meta.url), "utf8");
+const app = await readFile(new URL("../app/App.tsx", import.meta.url), "utf8");
 
 assert.match(layout, /<html lang="ru"/, "AniX document language must match its Russian interface");
 assert.match(layout, /https:\/\/anix-preview\.igorzstalker\.workers\.dev/, "Open Graph metadata must not use the example.com placeholder");
+assert.match(app, /Inter\(\{ subsets: \["latin", "cyrillic"\] \}\)/, "Russian UI must load the Cyrillic font subset");
 assert.match(styles, /env\(safe-area-inset-bottom\)/, "Mobile navigation must respect the iOS home indicator");
 assert.match(styles, /:focus-visible/, "Keyboard focus styles must remain available");
 assert.match(navbar, /aria-current=\{isActive\(item\.href\) \? "page" : undefined\}/, "Mobile navigation must expose the current page");

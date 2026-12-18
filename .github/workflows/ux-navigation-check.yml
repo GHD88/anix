@@ -22,5 +22,7 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Check Russian metadata and mobile navigation
+        run: node scripts/ui-navigation-check.mjs
       - name: Build Next.js app for Cloudflare
         run: npm run build:cf

@@ -104,3 +104,15 @@ header.sticky a:focus-visible {
   outline: 2px solid var(--anix-accent);
   outline-offset: 3px;
 }
+
+/* Navigation micro-interactions: clear feedback without making the dock jumpy. */
+header.sticky a,footer.fixed a{will-change:background-color}
+@media(hover:hover) and (pointer:fine){
+ header.sticky a:hover,footer.fixed a:hover{color:#e5f4d6;background:rgba(167,215,122,.075)}
+ header.sticky a[aria-current="page"]:hover,footer.fixed a[aria-current="page"]:hover{background:rgba(167,215,122,.14)}
+}
+header.sticky a:active,footer.fixed a:active{transform:scale(.96)}
+footer.fixed>div{justify-content:space-evenly;gap:clamp(7px,2.4vw,16px);padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+footer.fixed a,footer.fixed button{flex:0 1 auto}
+@media(max-width:380px){footer.fixed>div{gap:7px}footer.fixed a{padding-inline:5px}footer.fixed a .text-sm{font-size:11px}}
+@media(prefers-reduced-motion:reduce){header.sticky a:active,footer.fixed a:active{transform:none}}

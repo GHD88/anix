@@ -19,5 +19,5 @@ assert.match(styles, /header\.sticky a\[aria-current="page"\]/, "Active desktop 
 
 assert.match(styles, /min-width: 48px/, "Navigation controls must remain touch accessible");
 assert.match(styles, /footer\.fixed a:active/, "Mobile navigation needs tactile feedback");
-assert.match(styles, /prefers-reduced-motion:\\s*reduce/, "Navigation motion must respect reduced-motion preferences");
+assert.match(styles, /prefers-reduced-motion:\s*reduce/, "Navigation motion must respect reduced-motion preferences");
 console.log("AniX navigation and metadata checks passed.");

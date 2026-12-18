@@ -58,6 +58,7 @@ export const NavBarPc = (props: { setIsSettingModalOpen: any }) => {
   const userStore = useUserStore();
   const router = useRouter();
   const pathname = usePathname();
+  const isActive = (href: string) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 
   return (
     <>
@@ -70,6 +71,7 @@ export const NavBarPc = (props: { setIsSettingModalOpen: any }) => {
                 <Link
                   href={item.href}
                   key={`navbar-pc-${item.title}`}
+                  aria-current={isActive(item.href) ? "page" : undefined}
                   className="flex items-center"
                 >
                   <span className={`iconify ${item.icon} w-6 h-6`}></span>

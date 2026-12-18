@@ -1,0 +1,26 @@
+name: AniX UI and Next.js 15 validation
+
+on:
+  push:
+    branches:
+      - ux/next15-navigation-2026-12-18
+  pull_request:
+    branches:
+      - V3-next15-upgrade
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build Cloudflare application
+        run: npm run build:cf

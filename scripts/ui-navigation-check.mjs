@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const layout = await readFile(new URL("../app/layout.tsx", import.meta.url), "utf8");
+const styles = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+
+assert.match(layout, /<html lang="ru"/, "AniX document language must match its Russian interface");
+assert.match(layout, /https:\/\/anix-preview\.igorzstalker\.workers\.dev/, "Open Graph metadata must not use the example.com placeholder");
+assert.match(styles, /env\(safe-area-inset-bottom\)/, "Mobile navigation must respect the iOS home indicator");
+assert.match(styles, /:focus-visible/, "Keyboard focus styles must remain available");
+
+console.log("AniX navigation and metadata checks passed.");

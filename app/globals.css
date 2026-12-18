@@ -1,3 +1,118 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* AniX · low-noise glass navigation and accessible controls */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --anix-accent: #a7d77a;
+    --anix-line: rgba(167, 215, 122, .16);
+  }
+  html { scroll-padding-top: 76px; }
+  body { background-color: #0b100c; }
+  a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid var(--anix-accent);
+    outline-offset: 3px;
+  }
+  header.sticky {
+    background: rgba(9, 14, 10, .82) !important;
+    border-bottom: 1px solid var(--anix-line);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+  footer.fixed {
+    height: calc(70px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--anix-line);
+    border-radius: 20px 20px 0 0 !important;
+    background: rgba(9, 14, 10, .88) !important;
+    backdrop-filter: blur(24px) saturate(155%);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+  }
+  footer.fixed > div { height: 70px; }
+  footer.fixed a, footer.fixed button { min-width: 48px; min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Active route marker for the glass bottom dock. */
+footer.fixed a {
+  position: relative;
+  min-width: 48px;
+  padding: 3px 7px;
+  border-radius: 12px;
+  color: rgba(235, 241, 231, .72);
+  transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+footer.fixed a[aria-current="page"] {
+  color: #e0f4ca !important;
+  background: rgba(167, 215, 122, .09);
+}
+footer.fixed a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--anix-accent);
+  box-shadow: 0 0 12px rgba(167, 215, 122, .58);
+  transform: translateX(-50%);
+}
+footer.fixed a[aria-current="page"] .iconify {
+  color: #c5eb9e;
+  filter: drop-shadow(0 0 7px rgba(167, 215, 122, .34));
+}
+footer.fixed a:focus-visible {
+  outline: 2px solid var(--anix-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  header.sticky, footer.fixed {
+    background: #0b100c !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+header.sticky a {
+  min-height: 42px;
+  padding: 0 11px;
+  border-radius: 11px;
+  color: rgba(235, 241, 231, .76);
+  transition: color .18s ease, background .18s ease;
+}
+header.sticky a[aria-current="page"] {
+  color: #e0f4ca !important;
+  background: rgba(167, 215, 122, .11);
+  box-shadow: inset 0 0 0 1px rgba(167, 215, 122, .16);
+}
+header.sticky a[aria-current="page"] .iconify {
+  color: #c5eb9e;
+  filter: drop-shadow(0 0 7px rgba(167, 215, 122, .34));
+}
+header.sticky a:focus-visible {
+  outline: 2px solid var(--anix-accent);
+  outline-offset: 3px;
+}
+
+/* Navigation micro-interactions: clear feedback without making the dock jumpy. */
+header.sticky a,footer.fixed a{will-change:background-color}
+@media(hover:hover) and (pointer:fine){
+ header.sticky a:hover,footer.fixed a:hover{color:#e5f4d6;background:rgba(167,215,122,.075)}
+ header.sticky a[aria-current="page"]:hover,footer.fixed a[aria-current="page"]:hover{background:rgba(167,215,122,.14)}
+}
+header.sticky a:active,footer.fixed a:active{transform:scale(.96)}
+footer.fixed>div{justify-content:space-evenly;gap:clamp(7px,2.4vw,16px);padding-inline:max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-right))}
+footer.fixed a,footer.fixed button{flex:0 1 auto}
+@media(max-width:380px){footer.fixed>div{gap:7px}footer.fixed a{padding-inline:5px}footer.fixed a .text-sm{font-size:11px}}
+@media(prefers-reduced-motion:reduce){header.sticky a:active,footer.fixed a:active{transform:none}}

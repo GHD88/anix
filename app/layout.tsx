@@ -4,7 +4,7 @@ import { ThemeModeScript } from "flowbite-react";
 import { ThemeInit } from "../.flowbite-react/init";
 
 export const metadata = {
-  metadataBase: new URL(process.env.METADATA_BASE_URL || "https://example.com"),
+  metadataBase: new URL(process.env.METADATA_BASE_URL || "https://anix-preview.igorzstalker.workers.dev"),
   keywords: [],
   formatDetection: {
     email: false,
@@ -18,7 +18,7 @@ export const metadata = {
   description: "Неофициальное приложение для anixart-app.com",
 
   openGraph: {
-    url: process.env.METADATA_BASE_URL || "https://example.com",
+    url: process.env.METADATA_BASE_URL || "https://anix-preview.igorzstalker.workers.dev",
     images: [
       {
         url: "/opengraph.png", // Must be an absolute URL
@@ -33,7 +33,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="ru" suppressHydrationWarning>
       <head>
         <ThemeInit />
         <ThemeModeScript />

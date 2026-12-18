@@ -17,7 +17,7 @@ import { NavBarPc } from "./components/Navbar/NavBarPc";
 import { NavBarMobile } from "./components/Navbar/NavBarMobile";
 import { SettingsModal } from "./components/SettingsModal/SettingsModal";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin", "cyrillic"] });
 
 export const App = (props) => {
   const preferencesStore = usePreferencesStore();

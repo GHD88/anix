@@ -1,3 +1,44 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* AniX · low-noise glass navigation and accessible controls */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --anix-accent: #a7d77a;
+    --anix-line: rgba(167, 215, 122, .16);
+  }
+  html { scroll-padding-top: 76px; }
+  body { background-color: #0b100c; }
+  a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  :where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+    outline: 2px solid var(--anix-accent);
+    outline-offset: 3px;
+  }
+  header.sticky {
+    background: rgba(9, 14, 10, .82) !important;
+    border-bottom: 1px solid var(--anix-line);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+  }
+  footer.fixed {
+    height: calc(70px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--anix-line);
+    border-radius: 20px 20px 0 0 !important;
+    background: rgba(9, 14, 10, .88) !important;
+    backdrop-filter: blur(24px) saturate(155%);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+  }
+  footer.fixed > div { height: 70px; }
+  footer.fixed a, footer.fixed button { min-width: 48px; min-height: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

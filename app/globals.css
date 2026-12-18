@@ -42,3 +42,44 @@
     transition-duration: .01ms !important;
   }
 }
+
+/* Active route marker for the glass bottom dock. */
+footer.fixed a {
+  position: relative;
+  min-width: 48px;
+  padding: 3px 7px;
+  border-radius: 12px;
+  color: rgba(235, 241, 231, .72);
+  transition: color .18s ease, background .18s ease, transform .18s ease;
+}
+footer.fixed a[aria-current="page"] {
+  color: #e0f4ca !important;
+  background: rgba(167, 215, 122, .09);
+}
+footer.fixed a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--anix-accent);
+  box-shadow: 0 0 12px rgba(167, 215, 122, .58);
+  transform: translateX(-50%);
+}
+footer.fixed a[aria-current="page"] .iconify {
+  color: #c5eb9e;
+  filter: drop-shadow(0 0 7px rgba(167, 215, 122, .34));
+}
+footer.fixed a:focus-visible {
+  outline: 2px solid var(--anix-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-transparency: reduce) {
+  header.sticky, footer.fixed {
+    background: #0b100c !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
